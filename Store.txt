@@ -1,0 +1,87 @@
+CREATE DATABASE store;
+
+use store;
+
+CREATE TABLE countries(
+    code INT primary key ,
+    name varchar(30) unique ,
+    continent_name varchar(50) not null
+
+);
+
+
+insert into countries
+values (966 , 'Saudi Arabia' , 'Asia');
+
+
+UPDATE countries
+set name = 'ksa'
+where code = 966;
+
+CREATE TABLE users(
+    id INT primary key ,
+    full_name varchar(20),
+    email varchar(100) unique,
+    gender char(1)check (gender = 'm' or gender = 'f'),
+    date_of_birth date,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    country_code INT,
+    foreign key(country_code) REFERENCES countries(code)
+);
+
+insert into users
+values (1 ,'Abdulaziz Laheq' , 'abdulaziz321@gmail.com' ,'m' , '2002-12-27' , NOW(),966);
+
+Create table orders(
+    ID int primary key ,
+    user_id int auto_increment,
+    status varchar(10) check (status = 'start' or status = 'finish'),
+    created_at DATETIME default current_timestamp,
+    foreign key (user_id) references users(id)
+
+);
+
+insert into orders
+values (1 , 1 , 'start' , NOW());
+
+
+
+CREATE TABLE order_products(
+    order_id int ,
+    product_id INT,
+    quantity INT DEFAULT 0,
+    PRIMARY KEY (order_id , product_id),
+    foreign key (order_id) references orders(id),
+    foreign key (product_id) references product(id)
+
+);
+insert into order_products
+values (1,1,2);
+
+CREATE TABLE product(
+    id int primary key ,
+    name varchar(20) not null ,
+    price double default 0.00,
+    status varchar(10) check (status = 'valid' or status = 'expired'),
+    created_at datetime default CURRENT_TIMESTAMP
+);
+
+insert into product
+values (1 , 'Macbook Air' , 6500 ,'valid' , NOW()),
+       (2 , 'Airpods pro' , 800 ,'valid' ,NOW());
+
+
+DELETE FROM product
+where id = 2;
+
+
+
+
+
+
+
+select * from users;
+select * from countries;
+select * from product;
+select * from orders;
+select * from order_products;
